@@ -31,9 +31,10 @@ shell-integration-features = no-cursor,sudo,no-title
 
 # --- Keybindings ---
 
-# Cmd+D closes the pane (Ghostty's default for it is new_split).
-# Ctrl+D is left alone so it still sends EOF to the shell, ssh or a REPL.
-keybind = super+d=close_surface
+# Panes close with Cmd+W (closeTab in cmux.json) or by exiting the shell with
+# Ctrl+D. close_surface is not used: on a workspace's last pane, cmux answers it
+# with a fresh terminal. Cmd+D is unbound because Ghostty's default is new_split.
+keybind = super+d=unbind
 
 # macOS Option Key Handling
 macos-option-as-alt = true
