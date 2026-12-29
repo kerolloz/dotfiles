@@ -31,10 +31,8 @@ shell-integration-features = no-cursor,sudo,no-title
 
 # --- Keybindings ---
 
-keybind = super+d=close_surface
-keybind = ctrl+d=close_surface
-# Unbind default Cmd+D if it's conflicting (Ghostty sometimes binds it to new_split)
-keybind = super+d=unbind
+# Cmd+D closes the pane (Ghostty's default for it is new_split).
+# Ctrl+D is left alone so it still sends EOF to the shell, ssh or a REPL.
 keybind = super+d=close_surface
 
 # macOS Option Key Handling
