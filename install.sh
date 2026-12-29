@@ -18,6 +18,16 @@ if [ -f ~/Brewfile.local ]; then brew bundle --file="$HOME/Brewfile.local"; fi
 # Config files. Stow stops and names the file if a real one is in the way.
 stow --no-folding -t ~ git zsh cmux nvim mise
 
+# Oh My Zsh and Powerlevel10k, which zsh/.config/zsh/personal.zsh loads.
+# Cloned here so that starting a shell never downloads anything.
+omz_dir="$HOME/.oh-my-zsh"
+if [ ! -d "$omz_dir" ]; then
+  git clone --depth=1 https://github.com/ohmyzsh/ohmyzsh.git "$omz_dir"
+fi
+if [ ! -d "$omz_dir/custom/themes/powerlevel10k" ]; then
+  git clone --depth=1 https://github.com/romkatv/powerlevel10k.git "$omz_dir/custom/themes/powerlevel10k"
+fi
+
 # Runtimes listed in the mise config.
 mise install
 

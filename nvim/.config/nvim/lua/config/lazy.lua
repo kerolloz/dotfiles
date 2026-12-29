@@ -14,7 +14,15 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
+-- Stow links init.lua into ~/.config/nvim, which is itself a real directory, so
+-- a lockfile written there would sit outside the dotfiles repo. Follow the link
+-- and keep lazy-lock.json beside the real init.lua, where it can be committed.
+local config_dir = vim.fn.stdpath("config")
+local real_init = (vim.uv or vim.loop).fs_realpath(config_dir .. "/init.lua")
+local lock_dir = real_init and vim.fs.dirname(real_init) or config_dir
+
 require("lazy").setup({
+  lockfile = lock_dir .. "/lazy-lock.json",
   spec = {
     -- add LazyVim and import its plugins
     { "LazyVim/LazyVim", import = "lazyvim.plugins" },

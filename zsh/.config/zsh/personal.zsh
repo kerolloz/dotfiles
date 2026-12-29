@@ -7,32 +7,51 @@ fi
 # Define the OMZ path
 export ZSH="$HOME/.oh-my-zsh"
 
-# --- AUTO-INSTALL OH MY ZSH ---
-if [ ! -d "$ZSH" ]; then
-  echo "Oh My Zsh not found. Installing safely..."
-  KEEP_ZSHRC=yes RUNZSH=no sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
+ZSH_CUSTOM="$ZSH/custom"
+
+# Homebrew's prefix, for the two zsh packages in the Brewfile. `brew shellenv`
+# has usually exported it already; ask brew only when it has not.
+_brew_prefix="${HOMEBREW_PREFIX:-}"
+if [[ -z "$_brew_prefix" ]] && command -v brew >/dev/null 2>&1; then
+  _brew_prefix="$(brew --prefix)"
 fi
 
-# --- AUTO-INSTALL POWERLEVEL10K ---
-ZSH_CUSTOM="$ZSH/custom"
-if [ ! -d "$ZSH_CUSTOM/themes/powerlevel10k" ]; then
-  echo "Powerlevel10k not found. Installing..."
-  git clone --depth=1 https://github.com/romkatv/powerlevel10k.git "$ZSH_CUSTOM/themes/powerlevel10k"
+# Extra completions. Oh My Zsh runs compinit, so FPATH is set before it loads.
+if [[ -n "$_brew_prefix" && -d "$_brew_prefix/share/zsh-completions" ]]; then
+  FPATH="$_brew_prefix/share/zsh-completions:${FPATH}"
 fi
 
 # --- OH MY ZSH CONFIGURATION ---
-# Set the theme to Powerlevel10k
-ZSH_THEME="powerlevel10k/powerlevel10k"
+# install.sh clones Oh My Zsh and Powerlevel10k. Nothing is downloaded from
+# here: a shell that starts without them still works, with a plain prompt.
+if [[ -r "$ZSH/oh-my-zsh.sh" ]]; then
+  # Set the theme to Powerlevel10k when it is there
+  if [[ -d "$ZSH_CUSTOM/themes/powerlevel10k" ]]; then
+    ZSH_THEME="powerlevel10k/powerlevel10k"
+  else
+    ZSH_THEME=""
+  fi
 
-# Add your plugins
-plugins=(git)
+  # Add your plugins
+  plugins=(git)
 
-# Load Oh My Zsh
-source $ZSH/oh-my-zsh.sh
+  # Load Oh My Zsh
+  source "$ZSH/oh-my-zsh.sh"
 
-# --- LOAD POWERLEVEL10K SETTINGS ---
-# This loads your personal prompt styling
-[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+  # --- LOAD POWERLEVEL10K SETTINGS ---
+  # This loads your personal prompt styling
+  if [[ -n "$ZSH_THEME" && -f ~/.p10k.zsh ]]; then source ~/.p10k.zsh; fi
+else
+  print -u2 "personal.zsh: Oh My Zsh is not at $ZSH; run install.sh from the dotfiles repo."
+fi
+
+# Autosuggestions, unless the machine's own .zshrc has already loaded them.
+if [[ -n "$_brew_prefix" ]] && (( ! ${+functions[_zsh_autosuggest_start]} )); then
+  _zas="$_brew_prefix/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+  [[ -f "$_zas" ]] && source "$_zas"
+  unset _zas
+fi
+unset _brew_prefix
 
 # --- YOUR PERSONAL ALIASES & EXPORTS GO BELOW ---
 # Only alias a replacement when it is installed, so a bare machine still works.

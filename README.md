@@ -14,11 +14,12 @@ git clone https://github.com/kerolloz/dotfiles.git ~/dotfiles && cd ~/dotfiles &
 1. Installs Homebrew if missing, then everything in the [Brewfile](./Brewfile).
 2. Links the config packages into `$HOME` with [GNU Stow](https://www.gnu.org/software/stow/).
    If a real file is in the way, Stow stops and names it; move it aside and run again.
-3. Installs the runtimes listed in the mise config (Node, Bun, Go).
+3. Clones Oh My Zsh and Powerlevel10k if they are missing.
+4. Installs the runtimes listed in the mise config (Node, Bun, Go).
 
 Then, by hand:
 
-1. Restart the terminal. The first shell installs Oh My Zsh and Powerlevel10k.
+1. Restart the terminal.
 2. Run `gh auth login`.
 3. Sign in to GitHub in VS Code so Settings Sync brings the editor settings.
 4. On a work machine, write the untracked files listed below.
@@ -29,7 +30,7 @@ Each top-level folder is a Stow package that mirrors `$HOME`.
 
 | Package | Links to | What it is |
 | --- | --- | --- |
-| `zsh` | `~/.config/zsh/personal.zsh`, `~/.p10k.zsh` | Oh My Zsh, Powerlevel10k, aliases, mise activation |
+| `zsh` | `~/.config/zsh/personal.zsh`, `~/.p10k.zsh` | Oh My Zsh, Powerlevel10k, completions, autosuggestions, aliases, mise activation |
 | `zsh-base` | `~/.zshrc` | Minimal base, linked only when no `~/.zshrc` exists |
 | `git` | `~/.gitconfig` | Personal identity; includes the machine-local file |
 | `cmux` | `~/.config/cmux/cmux.json`, `~/.config/ghostty/config` | cmux shortcuts and settings, plus the Ghostty-format file cmux reads for fonts, theme and terminal keys |

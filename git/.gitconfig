@@ -7,7 +7,8 @@
 	email = contact@kerolloz.dev
 [credential "https://github.com"]
 	helper =
-	helper = "!f() { test \"$1\" = get && echo username=kerolloz && echo password=$(gh auth token -u kerolloz); }; f"
+	# Answers only when gh has a token for the account; otherwise git asks as usual.
+	helper = "!f() { test \"$1\" = get || return 0; t=$(gh auth token -u kerolloz 2>/dev/null); test -n \"$t\" || return 0; echo username=kerolloz; echo \"password=$t\"; }; f"
 
 # Machine-local config: work identities (includeIf rules), hooks, anything an
 # employer provisions. Untracked. Git skips this include if the file is missing.

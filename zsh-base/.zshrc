@@ -8,19 +8,8 @@ for _brew in /opt/homebrew/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
 done
 unset _brew
 
-# Extra completions from Homebrew. Oh My Zsh runs compinit, so FPATH is set before it loads.
-if command -v brew >/dev/null 2>&1; then
-  FPATH="$(brew --prefix)/share/zsh-completions:${FPATH}"
-fi
-
-# Personal layer: Oh My Zsh, Powerlevel10k, aliases, runtimes.
+# Personal layer: Oh My Zsh, Powerlevel10k, completions, autosuggestions, aliases, runtimes.
 [ -f "$HOME/.config/zsh/personal.zsh" ] && source "$HOME/.config/zsh/personal.zsh"
-
-if command -v brew >/dev/null 2>&1; then
-  _zas="$(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
-  [ -f "$_zas" ] && source "$_zas"
-  unset _zas
-fi
 
 # Machine-local additions (untracked): work PATHs, tokens, employer tooling.
 if [ -f "$HOME/.zshrc.local" ]; then source "$HOME/.zshrc.local"; fi
